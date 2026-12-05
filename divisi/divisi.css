@@ -1,0 +1,250 @@
+/* Halaman divisi MAN1SKA TV. Dimuat SETELAH ../style.css (navbar dan footer tetap dari style.css).
+   Satu bentuk dipakai di mana-mana: lengkung, seperti jendela lengkung madrasah.
+   Foto anggota berbingkai lengkung, badge divisi sama, dan panel anggota naik seperti bukit. */
+
+.dv {
+  --dv-bg: #f7f9f4;
+  --dv-green: #0f5a16;
+  --dv-mint: #e9f4e6;
+  --dv-gold: #f2b824;
+  --dv-gold-soft: #fff6dc;
+  --dv-red: #d62828;
+  --dv-ink: #14261a;
+  --dv-muted: #485f4e;
+  --dv-arch: 50% 50% 1.2rem 1.2rem / 34% 34% 1.2rem 1.2rem;
+  --dv-dome: clamp(2.5rem, 6vw, 5rem);
+  --dv-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --dv-text: 'Barlow', system-ui, sans-serif;
+  background: var(--dv-bg);
+  color: var(--dv-ink);
+}
+
+/* ===== Kepala halaman ===== */
+.dv-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+  /* --nav-clear diisi divisi.js hanya kalau navbar menempel (fixed), supaya judul tidak tertutup */
+  padding: calc(var(--nav-clear, 0px) + clamp(2.5rem, 7vw, 5rem)) 7% clamp(2.5rem, 6vw, 4.5rem);
+}
+.dv-head h1 {
+  margin: 0;
+  font: 800 clamp(3.4rem, 10vw, 7rem) / 0.92 var(--dv-display);
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--dv-green);
+}
+.dv-lead {
+  max-width: 34rem;
+  margin: 1.1rem 0 0;
+  font: 400 clamp(1.08rem, 2.2vw, 1.3rem) / 1.6 var(--dv-text);
+  color: var(--dv-muted);
+}
+
+/* Badge divisi: ikon di dalam bingkai lengkung, dengan garis emas yang bergeser ke bawah kanan */
+.dv-badge {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: clamp(7rem, 15vw, 11rem);
+  aspect-ratio: 4 / 5;
+  color: var(--dv-green);
+}
+.dv-badge::before,
+.dv-badge::after { content: ''; position: absolute; inset: 0; border-radius: var(--dv-arch); z-index: -1; }
+.dv-badge::before { border: 3px solid var(--dv-gold); transform: translate(0.7rem, 0.7rem); }
+.dv-badge::after { background: var(--dv-gold-soft); }
+.dv-badge svg { width: 38%; height: auto; aspect-ratio: 1; stroke-width: 1.6; }
+
+/* ===== Judul bagian ===== */
+/* "h2.dv-h2" dengan awalan .dv sengaja lebih kuat dari "section h2" dan "section h2.grow" di style.css,
+   yang menggambar batang merah sendiri (border-left / latar yang memanjang). Di sini batangnya dibuat ulang
+   berujung bulat lewat ::before, jadi punya style.css dimatikan supaya tidak dobel. */
+.dv h2.dv-h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.5rem;
+  padding-left: 0;
+  border-left: 0;
+  background: none;
+  font: 800 clamp(2rem, 4.5vw, 2.9rem) / 1 var(--dv-display);
+  font-style: normal;
+  text-transform: none;
+  color: var(--dv-ink);
+}
+.dv h2.dv-h2::before { content: ''; flex: none; width: 0.55rem; height: 1.1em; border-radius: 999px; background: var(--dv-red); }
+.dv h2.dv-h2 small { margin-left: 0.35rem; font: 600 1.05rem / 1 var(--dv-text); color: var(--dv-muted); }
+
+/* ===== Tugas utama ===== */
+.dv-tugas { padding: 0 7% clamp(3rem, 7vw, 5rem); }
+.dv-tasks { display: grid; gap: 0.95rem; max-width: 44rem; margin: 0; padding: 0; list-style: none; }
+.dv-tasks li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  font: 500 clamp(1.1rem, 2.2vw, 1.3rem) / 1.5 var(--dv-text);
+  color: var(--dv-ink);
+}
+/* penanda berupa lengkung mungil, bukan titik biasa */
+.dv-tasks li::before {
+  content: '';
+  width: 0.85rem;
+  height: 1.05rem;
+  margin-top: calc((1.5em - 1.05rem) / 2);
+  border-radius: 999px 999px 0.22rem 0.22rem;
+  background: var(--dv-gold);
+}
+
+/* ===== Panel anggota: naik seperti bukit ===== */
+.dv-anggota {
+  padding: calc(var(--dv-dome) + 1.25rem) 7% clamp(3rem, 7vw, 5rem);
+  background: var(--dv-mint);
+  border-radius: 50% 50% 0 0 / var(--dv-dome) var(--dv-dome) 0 0;
+}
+
+.dv-grid {
+  --cols: 2;
+  --drop: 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 16rem));
+  justify-content: space-between;
+  gap: 2.4rem 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 560px) { .dv-grid { --cols: 3; --drop: 2.2rem; } }
+@media (min-width: 960px) { .dv-grid { --cols: 4; } }
+
+/* kolom selang-seling turun sedikit, supaya barisnya tidak seperti kotak-kotak rapat */
+@media (max-width: 559px) { .dv-card:nth-child(even) { margin-top: var(--drop); } }
+@media (min-width: 560px) and (max-width: 959px) { .dv-card:nth-child(3n + 2) { margin-top: var(--drop); } }
+@media (min-width: 960px) { .dv-card:nth-child(even) { margin-top: var(--drop); } }
+
+.dv-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 16rem;
+  animation: dv-in 0.6s both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@keyframes dv-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* Bingkai foto: kubah di atas, sudut bawah membulat, garis emas bergeser di belakangnya */
+.dv-frame { position: relative; isolation: isolate; width: 100%; }
+.dv-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 3px solid var(--dv-gold);
+  border-radius: var(--dv-arch);
+  transform: translate(0.6rem, 0.6rem);
+  transition: transform 0.35s ease;
+}
+.dv-card:hover .dv-frame::before { transform: translate(0.3rem, 0.3rem); }
+
+.dv-foto {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  background: #cfe4c9;
+  border-radius: var(--dv-arch);
+  box-shadow: 0 18px 28px -18px rgba(15, 90, 22, 0.55);
+}
+.dv-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.dv-foto.is-kosong {
+  display: grid;
+  place-items: center;
+  font: 800 clamp(3rem, 8vw, 4.5rem) / 1 var(--dv-display);
+  color: var(--dv-green);
+}
+
+/* Nama: kapsul hijau yang menimpa tepi bawah foto. Titik merah menggantikan garis merah lama. */
+.dv-nama {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  max-width: 94%;
+  margin: -1.4rem 0 0;
+  padding: 0.55rem 1.15rem 0.6rem 0.95rem;
+  border-radius: 1.5rem;
+  background: var(--dv-green);
+  color: #fff;
+  font: 700 clamp(1.15rem, 2.4vw, 1.5rem) / 1.1 var(--dv-display);
+  font-style: normal;
+  text-transform: none;
+  text-align: left;
+  text-wrap: balance;
+  box-shadow: 0 10px 18px -10px rgba(15, 90, 22, 0.75);
+}
+.dv-nama::before { content: ''; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--dv-red); box-shadow: 0 0 0 2px #fff; }
+
+/* Instagram: ikon bulat emas + nama akun, tanpa kotak */
+.dv-ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+  font: 600 1rem / 1 var(--dv-text);
+  color: var(--dv-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.dv-ig i { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--dv-gold); }
+.dv-ig svg { width: 0.95rem; height: 0.95rem; fill: none; stroke: var(--dv-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dv-ig:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+.dv-ig:focus-visible,
+.dv-lain a:focus-visible { outline: 3px solid var(--dv-gold); outline-offset: 3px; border-radius: 999px; }
+
+/* Memuat, kosong, gagal */
+.dv-sk { animation: none; pointer-events: none; }
+.dv-sk .dv-foto { animation: dv-pulse 1.4s ease-in-out infinite; box-shadow: none; }
+@keyframes dv-pulse { 50% { opacity: 0.45; } }
+.dv-info {
+  grid-column: 1 / -1;
+  max-width: 34rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: 1.4rem;
+  background: #fff;
+  font: 500 1.1rem / 1.5 var(--dv-text);
+  color: var(--dv-muted);
+}
+
+/* ===== Divisi lain ===== */
+.dv-lain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.7rem; margin-top: clamp(3rem, 7vw, 4.5rem); }
+.dv-lain:empty { display: none; }
+.dv-lain p { margin: 0 0.5rem 0 0; font: 600 1.05rem / 1 var(--dv-text); color: var(--dv-muted); }
+.dv-lain a {
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--dv-green);
+  font: 700 1.05rem / 1 var(--dv-text);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.dv-lain a:hover { background: var(--dv-green); color: #fff; }
+
+/* ===== Layar kecil ===== */
+@media (max-width: 639px) {
+  .dv-head { grid-template-columns: minmax(0, 1fr); }
+  .dv-badge { display: none; }
+  .dv-frame::before { transform: translate(0.45rem, 0.45rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-card, .dv-sk .dv-foto { animation: none; }
+  .dv-frame::before { transition: none; }
+}

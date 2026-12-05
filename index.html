@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f5a16">
+  <meta name="description" content="MAN1SKA TV - kanal televisi madrasah: kabar, karya, dan cerita kita.">
+
+  <!-- Pratinjau saat link dibagikan (WhatsApp, Facebook, dll).
+       PENTING: setelah web diupload, ganti "alamat-webmu.com" di og:url dan og:image dengan alamat web yang sebenarnya.
+       Gambar pratinjau harus berupa alamat lengkap (https://...), alamat relatif tidak terbaca oleh WhatsApp.
+       Letakkan og-image.png di folder yang sama dengan index.html. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MAN1SKA TV">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="MAN1SKA TV - Bukan Sekedar Berita Tapi Cerita Kita">
+  <meta property="og:description" content="Kanal televisi MAN 1 Surakarta: kabar, karya, dan cerita madrasah kita.">
+  <meta property="og:url" content="https://habibihumam6-dot.github.io/WEB-MAN1SKA/">
+  <meta property="og:image" content="https://habibihumam6-dot.github.io/WEB-MAN1SKA/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>MAN1SKA TV</title>
+  <link rel="icon" type="image/png" href="icon.png">
+
+  <!-- Font: Barlow Condensed (judul, gaya grafis berita TV) + Barlow (isi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <!-- Gaya footer berisi (merek, menu, jalan pintas berita, kontak). Dimuat setelah style.css. -->
+  <link rel="stylesheet" href="footer.css">
+  <!-- Animasi tambahan (hero berlapis dengan parallax, pita berita, gerak saat scroll). Dimuat paling akhir supaya menimpa gaya lama. -->
+  <link rel="stylesheet" href="animasi.css">
+  <!-- Navbar kapsul (penanda emas, garis progres). Dipasang di sini supaya tidak berkedip saat halaman dibuka;
+       halaman lain otomatis dipasangi oleh navbar.js. -->
+  <link rel="stylesheet" href="navbar.css">
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script defer src="script.js"></script>
+  <!-- Berita dari panel operator (butuh supabase-config.js diisi) -->
+  <script defer src="supabase-config.js"></script>
+  <script defer src="berita-live.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="#home" class="navbar-logo"><img src="logo (1).png" alt="MAN1SKA TV"></a>
+  <div class="navbar-nav" id="menu">
+    <a href="#home">Beranda</a>
+    <a href="#about">Tentang kami</a>
+    <a href="#berita">Berita</a>
+    <a href="#program">Program</a>
+    <a href="#divisi">Divisi</a>
+    <a href="#contact">Kontak</a>
+  </div>
+  <button id="hamburger-menu" type="button" aria-label="Menu" aria-expanded="false"><i data-feather="menu"></i></button>
+</nav>
+
+<section class="hero" id="home">
+  <!-- Latar berlapis. Tiap lapisan "px" punya data-speed (geser saat scroll; positif = jauh/tertinggal, negatif = dekat)
+       dan data-mouse (geser saat kursor bergerak, dalam px). Digerakkan oleh animasi.js. Semuanya hiasan, jadi aria-hidden. -->
+  <div class="hero-scene" aria-hidden="true">
+    <div class="px blobs" data-speed="0.4" data-mouse="-10">
+      <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+    </div>
+    <!-- Foto bersama kru tampil di sini sebagai SALAH SATU lapisan (diberi tinting hijau). animasi.js menambahkan
+         sampul berita terbaru ke sini, lalu semuanya berganti pelan-pelan. -->
+    <div class="px hero-shots" id="hero-shots" data-speed="0.34" data-mouse="12"><div class="shot is-group on"></div></div>
+    <div class="px beams" data-speed="0.22" data-mouse="-6">
+      <i class="beam" style="--x:16%;--a0:-16deg;--a1:6deg;--t:12s"></i>
+      <i class="beam" style="--x:52%;--a0:-8deg;--a1:12deg;--t:15s;--o:.5"></i>
+      <i class="beam" style="--x:86%;--a0:-6deg;--a1:18deg;--t:10s"></i>
+    </div>
+    <div class="floor-wrap"><div class="floor"></div></div>
+    <div class="px bokeh" data-speed="0.3" data-mouse="8">
+      <i class="bk" style="--x:18%;--y:40%;--s:9rem;--o:.35;--t:17s"></i>
+      <i class="bk" style="--x:63%;--y:22%;--s:6rem;--o:.3;--t:21s"></i>
+      <i class="bk" style="--x:86%;--y:55%;--s:11rem;--o:.28;--t:19s"></i>
+      <i class="bk" style="--x:42%;--y:68%;--s:7rem;--o:.3;--t:23s"></i>
+    </div>
+    <div class="px ico m" data-speed="-0.12" data-mouse="22" style="--x:9%;--y:27%;--s:3.6rem;--o:0.5;--b:0px;--t:7s;--dl:0s;--r0:-8deg;--r1:6deg"><span class="float"><i data-feather="video"></i></span></div>
+    <div class="px ico m" data-speed="-0.06" data-mouse="-16" style="--x:91%;--y:31%;--s:3rem;--o:0.42;--b:1px;--t:8s;--dl:-2s;--r0:5deg;--r1:-7deg"><span class="float"><i data-feather="mic"></i></span></div>
+    <div class="px ico" data-speed="-0.2" data-mouse="-30" style="--x:80%;--y:71%;--s:5.4rem;--o:0.22;--b:3px;--t:9s;--dl:-4s;--r0:-4deg;--r1:4deg"><span class="float"><i data-feather="play-circle"></i></span></div>
+    <div class="px ico m" data-speed="-0.18" data-mouse="28" style="--x:14%;--y:67%;--s:4.4rem;--o:0.26;--b:2.5px;--t:10s;--dl:-1s;--r0:6deg;--r1:-5deg"><span class="float"><i data-feather="camera"></i></span></div>
+    <div class="px ico" data-speed="0.1" data-mouse="10" style="--x:27%;--y:15%;--s:2.2rem;--o:0.36;--b:0px;--t:6s;--dl:-3s;--r0:-6deg;--r1:8deg"><span class="float"><i data-feather="radio"></i></span></div>
+    <div class="px ico m" data-speed="0.12" data-mouse="-10" style="--x:72%;--y:14%;--s:2.4rem;--o:0.34;--b:.5px;--t:7.5s;--dl:-5s;--r0:7deg;--r1:-6deg"><span class="float"><i data-feather="film"></i></span></div>
+    <div class="px ico" data-speed="0.15" data-mouse="12" style="--x:38%;--y:79%;--s:2rem;--o:0.3;--b:0px;--t:6.5s;--dl:-2.5s;--r0:-10deg;--r1:10deg"><span class="float"><i data-feather="aperture"></i></span></div>
+    <div class="px ico" data-speed="0.08" data-mouse="-12" style="--x:94%;--y:59%;--s:2.3rem;--o:0.3;--b:1px;--t:8.5s;--dl:-6s;--r0:4deg;--r1:-4deg"><span class="float"><i data-feather="headphones"></i></span></div>
+    <div class="px ico" data-speed="0.14" data-mouse="14" style="--x:5%;--y:47%;--s:2rem;--o:0.3;--b:.5px;--t:7s;--dl:-1.5s;--r0:-5deg;--r1:6deg"><span class="float"><i data-feather="cast"></i></span></div>
+    <div class="px bokeh near" data-speed="-0.1" data-mouse="-18">
+      <i class="bk" style="--x:8%;--y:82%;--s:16rem;--o:.22;--t:25s"></i>
+      <i class="bk" style="--x:96%;--y:16%;--s:14rem;--o:.2;--t:22s"></i>
+    </div>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+    <!-- Bingkai kamera: sudut fokus + penanda REC dengan kode waktu yang berjalan -->
+    <aside class="hud">
+      <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
+      <p class="hud-rec"><span>REC</span><span class="hud-tc">00:00:00:00</span></p>
+    </aside>
+  </div>
+  <div class="hero-wipe" aria-hidden="true"></div>
+
+  <div class="hero-text">
+    <!-- Tiap kata dibungkus .w > .wi supaya bisa naik satu-satu. --i = urutan kata (mengatur jeda). -->
+    <h1><span class="w"><span class="wi" style="--i:0">Selamat</span></span> <span class="w"><span class="wi" style="--i:1">Datang</span></span> <span class="w"><span class="wi" style="--i:2">di</span></span> <span class="gold"><span class="w"><span class="wi" style="--i:3">MAN1SKA</span></span> <span class="w"><span class="wi" style="--i:4">TV</span></span></span></h1>
+    <p>Tempat kabar, karya, dan cerita madrasah kita tayang. Tonton, ikuti, dan berkarya bersama kami.</p>
+    <a href="#berita" class="btn gold with-icon cta">Berita Terkini<i data-feather="arrow-down"></i></a>
+  </div>
+
+  <!-- Pita berita di dasar hero. Isi awal ini tampil kalau JavaScript mati; animasi.js menggantinya dengan slogan + judul berita terbaru. -->
+  <aside class="ticker" aria-label="Kabar terkini">
+    <span class="tk-label"><i></i>Terkini</span>
+    <div class="tk-view"><div class="tk-inner" id="tk-inner"><div class="tk-run"><span class="tk-item">Bukan sekedar berita, tapi cerita kita.</span></div></div></div>
+  </aside>
+</section>
+
+<section class="about" id="about">
+  <h2>Tentang kami</h2>
+  <div class="row">
+    <div class="about-img"><img src="logo (1).png" alt="Logo MAN1SKA TV"></div>
+    <div class="about-text">
+      <h3>Siapa itu MAN1SKA TV?</h3>
+      <p>MAN1SKA TV adalah wadah siswa untuk berkarya lewat video, liputan, dan siaran. Dari kamera sampai layar, semuanya dikerjakan bersama oleh siswa anggota MAN1SKA TV dan dibantu madrasah.</p>
+      <p>Kami percaya tayangan yang baik lahir dari kerja sama: ide yang segar, gambar yang jujur, dan cerita yang dekat dengan kehidupan kita sehari-hari.</p>
+      <p class="slogan">Bukan Sekedar <span>Berita</span> Tapi <span>Cerita</span> Kita</p>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="berita">
+  <div class="news-head">
+    <div>
+      <h2>Berita terbaru</h2>
+      <p class="lead">Liputan, vlog, dan dokumentasi terbaru dari kru MAN1SKA TV. Geser untuk melihat yang lain.</p>
+    </div>
+    <div class="news-side">
+      <div class="news-actions">
+        <a class="btn with-icon cta" href="portal/semua-berita.html"><i data-feather="book-open"></i>Berita selengkapnya</a>
+        <div class="news-nav">
+          <button type="button" id="news-prev" aria-label="Sebelumnya"><i data-feather="chevron-left"></i></button>
+          <button type="button" id="news-next" aria-label="Berikutnya"><i data-feather="chevron-right"></i></button>
+        </div>
+      </div>
+      <p class="news-note">Baca semua berita dan arsip terdahulu</p>
+    </div>
+  </div>
+  <!-- Kartu berita dibuat otomatis oleh berita-live.js dari berita yang diunggah lewat panel operator (admin/).
+       Tidak perlu menyalin blok HTML lagi: kosong di sini, terisi setelah ada unggahan. -->
+  <div class="news-track" id="news-track" tabindex="0" aria-label="Daftar berita">
+    <p class="empty-note">Memuat berita...</p>
+  </div>
+</section>
+
+<section class="program" id="program">
+  <h2>Program kami</h2>
+  <p class="lead">Acara dan kegiatan yang dikerjakan kru MAN1SKA TV, lengkap dengan tanggal pelaksanaannya. Klik salah satu program untuk melihat penjelasan dan dokumentasinya.</p>
+  <!-- Kartu program dibuat otomatis oleh berita-live.js dari unggahan berjenis "Program" di panel operator (admin/).
+       Yang tampil maksimal 3 kartu, sisanya digulir di dalam kotak (diatur otomatis oleh script.js). -->
+  <div class="program-list" id="program-list" tabindex="0" role="region" aria-label="Daftar program">
+    <p class="empty-note">Memuat program...</p>
+  </div>
+  <p class="program-hint"><i data-feather="chevrons-down"></i>Gulir daftar untuk melihat program lainnya</p>
+</section>
+
+<section class="divisi" id="divisi">
+  <h2>Divisi kami</h2>
+  <p class="lead">Satu kanal, banyak peran. Klik salah satu divisi untuk melihat tugasnya lebih lengkap.</p>
+  <div class="crew">
+    <!-- <a class="role-row" href="divisi/inti.html">
+      <h3>Divisi inti</h3>
+      <p>Pengurus yang menentukan arah tayangan, mengatur jadwal, dan menjaga kerja sama seluruh kru.</p>
+      <span class="more">Selengkapnya<i data-feather="chevron-right"></i></span>
+    </a> -->
+    <a class="role-row" href="divisi/reporter.html">
+      <h3>Reporter</h3>
+      <p>Tampil di depan kamera: meliput langsung di lapangan, mewawancarai narasumber, dan membawakan berita.</p>
+      <span class="more">Selengkapnya<i data-feather="chevron-right"></i></span>
+    </a>
+    <a class="role-row" href="divisi/wartawan.html">
+      <h3>Wartawan</h3>
+      <p>Mencari dan memeriksa informasi, lalu menulisnya menjadi berita dan naskah yang jelas.</p>
+      <span class="more">Selengkapnya<i data-feather="chevron-right"></i></span>
+    </a>
+    <a class="role-row" href="divisi/cameraman.html">
+      <h3>Cameraman</h3>
+      <p>Merekam gambar saat liputan dan siaran, dari menentukan sudut pengambilan sampai mengatur cahaya.</p>
+      <span class="more">Selengkapnya<i data-feather="chevron-right"></i></span>
+    </a>
+    <a class="role-row" href="divisi/editor.html">
+      <h3>Editor</h3>
+      <p>Merangkai gambar, suara, dan teks menjadi tayangan yang rapi dan siap ditonton.</p>
+      <span class="more">Selengkapnya<i data-feather="chevron-right"></i></span>
+    </a>
+    <a class="role-row" href="divisi/layouter.html">
+      <h3>Layouter</h3>
+      <p>Merancang tampilan visual seperti poster, thumbnail, dan grafis di layar agar tayangan tampak seragam.</p>
+      <span class="more">Selengkapnya<i data-feather="chevron-right"></i></span>
+    </a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Kontak kami</h2>
+  <p class="lead">Punya saran, ingin acaramu diliput, atau mau bergabung jadi kru? Tulis saja di sini.</p>
+  <div class="contact-wrap">
+    <div class="contact-side">
+      <ul class="info">
+        <li><i data-feather="map-pin"></i><span>MAN 1 Surakarta, Surakarta, Jawa Tengah</span></li>
+        <li><i data-feather="mail"></i><a href="mailto:emailkamu@gmail.com" data-email>emailkamu@gmail.com</a></li>
+        <li><i data-feather="instagram"></i><span>Madrasah: <a class="ig" href="https://instagram.com/man1surakarta" target="_blank" rel="noopener">@man1surakarta</a></span></li>
+        <li><i data-feather="instagram"></i><span>Kanal TV: <a class="ig" href="https://instagram.com/man1skatv" target="_blank" rel="noopener">@man1skatv</a></span></li>
+      </ul>
+      <iframe class="map" title="Lokasi MAN1SKA TV" src="https://www.google.com/maps?q=MAN+1+Surakarta&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <form id="contact-form">
+      <label for="f-name">Nama</label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required>
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+      <label for="f-phone">No. HP (boleh dikosongkan)</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+      <label for="f-msg">Pesan</label>
+      <textarea id="f-msg" name="message" required></textarea>
+      <div class="hp" aria-hidden="true"><label for="f-web">Jangan diisi</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" class="btn">Kirim pesan</button>
+      <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="#home"><img class="footer-logo" src="logo (1).png" alt="MAN1SKA TV"></a>
+      <p class="footer-slogan">Bukan sekedar berita, tapi cerita kita.</p>
+      <p class="footer-about">Kanal televisi MAN 1 Surakarta: kabar, karya, dan cerita madrasah kita, dikerjakan bersama oleh kru MAN1SKA TV.</p>
+      <div class="socials">
+        <a href="https://instagram.com/man1skatv" target="_blank" rel="noopener" aria-label="Instagram @man1skatv"><i data-feather="instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i data-feather="youtube"></i></a>
+        <a href="#" aria-label="Facebook"><i data-feather="facebook"></i></a>
+      </div>
+    </div>
+    <nav class="footer-col" aria-label="Menu footer">
+      <h3>Jelajahi</h3>
+      <ul>
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#about">Tentang kami</a></li>
+        <li><a href="#berita">Berita</a></li>
+        <li><a href="#program">Program</a></li>
+        <li><a href="#divisi">Divisi</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+    <div class="footer-col">
+      <h3>Berita &amp; media</h3>
+      <ul>
+        <li><a href="portal/semua-berita.html">Tulisan &amp; foto</a></li>
+        <li><a href="portal/galeri-video.html">Galeri video</a></li>
+        <li><a href="portal/galeri-instagram.html">Galeri Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer-col footer-reach">
+      <h3>Hubungi kami</h3>
+      <ul class="footer-contact">
+        <li><i data-feather="map-pin"></i><span>MAN 1 Surakarta, Surakarta, Jawa Tengah</span></li>
+        <li><i data-feather="mail"></i><a href="mailto:emailkamu@gmail.com" data-email>emailkamu@gmail.com</a></li>
+        <li><i data-feather="instagram"></i><a href="https://instagram.com/man1skatv" target="_blank" rel="noopener">@man1skatv</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="credit">&copy; 2026 MAN1SKA TV. Semua hak dilindungi.</p>
+    <p class="credit">Kanal televisi MAN 1 Surakarta</p>
+  </div>
+</footer>
+
+</body>
+</html>

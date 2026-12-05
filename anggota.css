@@ -1,0 +1,129 @@
+/* ===== Anggota divisi =====
+   Tiap anggota tampil seperti diperkenalkan di layar TV: foto, lalu label nama dua tingkat
+   (nama di balok hijau, akun Instagram di balok emas) yang menimpa tepi bawah foto.
+   Dimuat otomatis oleh anggota.js. Warna mengikuti variabel di style.css. */
+
+.anggota { padding-top: 3.5rem; }
+.kru-info { margin-top: 0.4rem; padding-left: 1.4rem; color: var(--muted); }
+
+.kru-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem 0.8rem;
+  align-items: start;
+  margin-top: 1.6rem;
+  list-style: none;
+}
+.kru { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+
+/* ----- Foto ----- */
+.kru-foto {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--green), #08330d);
+  border-radius: 0.6rem;
+}
+.kru-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.kru-inisial {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 800 3.6rem/1 var(--head);
+  color: rgba(255, 255, 255, 0.85);
+}
+/* Empat sudut fokus kamera, muncul saat foto disorot (senada dengan bingkai kamera di beranda) */
+.kru-foto::after {
+  content: '';
+  position: absolute;
+  inset: 0.7rem;
+  --g: linear-gradient(#fff, #fff);
+  background:
+    var(--g) 0 0 / 1.4rem 2px, var(--g) 0 0 / 2px 1.4rem,
+    var(--g) 100% 0 / 1.4rem 2px, var(--g) 100% 0 / 2px 1.4rem,
+    var(--g) 0 100% / 1.4rem 2px, var(--g) 0 100% / 2px 1.4rem,
+    var(--g) 100% 100% / 1.4rem 2px, var(--g) 100% 100% / 2px 1.4rem;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+.kru:hover .kru-foto img { transform: scale(1.04); }
+.kru:hover .kru-foto::after { opacity: 0.9; transform: none; }
+
+/* ----- Label nama ----- */
+.kru-nama {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 0.5rem);
+  margin-top: -1.5rem;
+  padding: 0.45rem 0.7rem 0.55rem;
+  color: #fff;
+  background: var(--green-dark);
+  border-left: 0.3rem solid var(--red);
+  box-shadow: 0 0.5rem 1rem -0.6rem rgba(6, 40, 10, 0.7);
+}
+.kru-nama h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; }
+
+.kru-ig {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: calc(100% - 0.5rem);
+  min-height: 2.2rem;
+  margin-left: 0.3rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  background: var(--gold);
+  transition: background-color 0.2s;
+}
+.kru-ig:hover { background: #ffd04d; }
+.kru-ig:hover span { text-decoration: underline; text-underline-offset: 0.15em; }
+.kru-ig svg { flex: none; width: 1.05rem; height: 1.05rem; }
+.kru-ig span { min-width: 0; overflow-wrap: anywhere; }
+
+/* Label menyapu masuk dari kiri, sekali (kelas .anim dan .tayang dipasang anggota.js) */
+.kru-grid.anim .kru-nama,
+.kru-grid.anim .kru-ig { clip-path: inset(-1rem 100% -1rem 0); }
+.kru-grid.anim .tayang .kru-nama {
+  clip-path: inset(-1rem);
+  transition: clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--i, 0) * 0.08s);
+}
+.kru-grid.anim .tayang .kru-ig {
+  clip-path: inset(-1rem);
+  transition: clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--i, 0) * 0.08s + 0.2s), background-color 0.2s;
+}
+
+/* HP sangat kecil: huruf dirapatkan supaya nama dan akun tidak terpotong di tengah kata */
+@media (max-width: 359px) {
+  .kru-nama { padding: 0.35rem 0.5rem 0.45rem; }
+  .kru-nama h3 { font-size: 1.05rem; }
+  .kru-ig { gap: 0.3rem; max-width: 100%; margin-left: 0; padding: 0.3rem 0.4rem; font-size: 0.72rem; }
+  .kru-ig svg { width: 0.85rem; height: 0.85rem; }
+  .kru-inisial { font-size: 2.6rem; }
+}
+
+@media (min-width: 700px) {
+  .kru-grid {
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 2rem 1.4rem;
+    max-width: 78rem;
+    margin-top: 2rem;
+    padding-left: 1.4rem;
+  }
+  .kru-nama h3 { font-size: 1.45rem; }
+  .kru-ig { font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kru-foto img, .kru-foto::after { transition: none; }
+  .kru:hover .kru-foto img { transform: none; }
+}

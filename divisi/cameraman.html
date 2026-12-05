@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f5a16">
+  <meta name="description" content="Cameraman di MAN1SKA TV.">
+  <title>Cameraman - MAN1SKA TV</title>
+  <link rel="icon" type="image/png" href="../icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../style.css">
+  <!-- Navbar kapsul dipasang langsung di sini supaya tidak berkedip; navbar.js juga akan memasangnya kalau lupa -->
+  <link rel="stylesheet" href="../navbar.css">
+  <link rel="stylesheet" href="divisi.css">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="dv">
+
+<nav class="navbar">
+  <a href="../index.html#home" class="navbar-logo"><img src="../logo (1).png" alt="MAN1SKA TV, ke beranda"></a>
+  <div class="navbar-nav" id="menu">
+    <a href="../index.html#home">Beranda</a>
+    <a href="../index.html#about">Tentang kami</a>
+    <a href="../index.html#berita">Berita</a>
+    <a href="../index.html#program">Program</a>
+    <a href="../index.html#divisi" aria-current="page">Divisi</a>
+    <a href="../index.html#contact">Kontak</a>
+  </div>
+  <button id="hamburger-menu" type="button" aria-label="Menu" aria-expanded="false"><i data-feather="menu"></i></button>
+</nav>
+
+<header class="dv-head">
+  <div>
+    <h1>Cameraman</h1>
+    <p class="dv-lead">Cameraman bertanggung jawab pada gambar. Mereka menentukan apa yang terlihat di layar dan bagaimana tampilannya.</p>
+  </div>
+  <div class="dv-badge" aria-hidden="true"><i data-feather="video"></i></div>
+</header>
+
+<!-- Isi di bawah ini draf. Sesuaikan dengan tugas asli di kru kalian. -->
+<section class="dv-tugas" aria-labelledby="tugas-judul">
+  <h2 class="dv-h2" id="tugas-judul"><span>Tugas utama</span></h2>
+  <ul class="dv-tasks">
+    <li>Merekam video liputan dan siaran.</li>
+    <li>Mengatur sudut pengambilan gambar, komposisi, dan cahaya.</li>
+    <li>Merawat kamera, tripod, dan perlengkapan lain.</li>
+  </ul>
+</section>
+
+<!-- Anggota divisi: diisi divisi.js dari panel operator (tombol Anggota) -->
+<section class="dv-anggota" id="anggota" aria-labelledby="anggota-judul">
+  <h2 class="dv-h2" id="anggota-judul"><span>Anggota <small id="dv-count"></small></span></h2>
+  <ul class="dv-grid" id="dv-grid"></ul>
+  <nav class="dv-lain" id="dv-lain" aria-label="Divisi lain"></nav>
+</section>
+
+<footer>
+  <div class="links"><a href="../index.html">Beranda</a><a href="../index.html#divisi">Daftar divisi</a><a href="../index.html#contact">Kontak</a></div>
+  <p class="credit">&copy; 2026 MAN1SKA TV.</p>
+</footer>
+
+<script>if (window.feather) feather.replace();</script>
+<!-- script.js memasang pencarian, navbar kapsul, dan menu HP -->
+<script defer src="../script.js"></script>
+<script defer src="../supabase-config.js"></script>
+<script defer src="divisi.js" data-divisi="cameraman"></script>
+</body>
+</html>

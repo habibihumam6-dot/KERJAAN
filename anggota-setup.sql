@@ -1,0 +1,46 @@
+-- ============================================================
+-- Anggota divisi MAN1SKA TV.
+-- Jalankan di Supabase: menu SQL Editor > New query > tempel semua > Run.
+-- Terpisah dari supabase-setup.sql: tidak mengubah tabel berita sama sekali.
+-- Aman dijalankan berulang kali.
+-- ============================================================
+create table if not exists public.anggota (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  divisi text not null check (divisi in ('inti', 'reporter', 'wartawan', 'cameraman', 'editor', 'layouter')),
+  nama text not null,
+  instagram text check (instagram ~ '^[A-Za-z0-9._]{1,30}$'), -- nama akun saja, tanpa @ (boleh kosong)
+  foto text,                                                   -- alamat foto di Storage (boleh menyusul)
+  urutan integer not null default 0                            -- angka kecil tampil duluan
+);
+
+alter table public.anggota enable row level security;
+
+grant select on public.anggota to anon;
+grant select, insert, update, delete on public.anggota to authenticated;
+
+-- Pengunjung web: hanya boleh membaca
+drop policy if exists "publik membaca anggota" on public.anggota;
+create policy "publik membaca anggota" on public.anggota for select using (true);
+
+-- Operator (sudah login): menambah, mengubah, menghapus
+drop policy if exists "operator menambah anggota" on public.anggota;
+create policy "operator menambah anggota" on public.anggota for insert to authenticated with check (true);
+
+drop policy if exists "operator mengubah anggota" on public.anggota;
+create policy "operator mengubah anggota" on public.anggota for update to authenticated using (true) with check (true);
+
+drop policy if exists "operator menghapus anggota" on public.anggota;
+create policy "operator menghapus anggota" on public.anggota for delete to authenticated using (true);
+
+-- Tempat foto anggota, terpisah dari foto berita
+insert into storage.buckets (id, name, public) values ('anggota', 'anggota', true) on conflict (id) do nothing;
+
+drop policy if exists "publik melihat foto anggota" on storage.objects;
+create policy "publik melihat foto anggota" on storage.objects for select using (bucket_id = 'anggota');
+
+drop policy if exists "operator mengunggah foto anggota" on storage.objects;
+create policy "operator mengunggah foto anggota" on storage.objects for insert to authenticated with check (bucket_id = 'anggota');
+
+drop policy if exists "operator menghapus foto anggota" on storage.objects;
+create policy "operator menghapus foto anggota" on storage.objects for delete to authenticated using (bucket_id = 'anggota');
