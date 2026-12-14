@@ -1,0 +1,80 @@
+/* Tambahan untuk bagian seleksi (yang lolos kru) di panel operator. Dimuat setelah admin.css dan anggota-admin.css. */
+
+/* ----- Satu halaman, tiga tampilan: konten, anggota, atau seleksi ----- */
+#panel:not(.view-seleksi) .only-seleksi,
+#panel.view-seleksi :is(.only-konten, .only-anggota) {
+  display: none !important;
+}
+#panel.view-seleksi #editor {
+  border-color: var(--line);
+  box-shadow: var(--shadow);
+}
+#panel.view-seleksi #editor.seleksi-editing {
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 3px rgba(242, 184, 36, 0.28),
+    var(--shadow);
+}
+
+/* ----- Formulir ----- */
+/* Formulirnya pendek, jadi tombol simpan tidak perlu menempel di dasar kartu */
+#seleksi .actions {
+  position: static;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+/* Tempel banyak nama sekaligus (memakai gaya <details> dari admin.css) */
+#seleksi-banyak textarea {
+  font-size: 0.95rem;
+  white-space: pre;
+  overflow-x: auto;
+}
+#seleksi-banyak .btn {
+  justify-self: start;
+}
+
+/* ----- Daftar ----- */
+.sel-status {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.95rem;
+  background: var(--green-soft);
+  border: 1px solid #cfe5c9;
+  border-radius: 0.7rem;
+}
+.sel-status::before {
+  content: "";
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--green);
+  border-radius: 50%;
+}
+.sel-status.off {
+  color: #7a5600;
+  background: var(--gold-soft);
+  border-color: #f1d98f;
+}
+.sel-status.off::before {
+  background: #c27c0e;
+}
+
+#seleksi-list .th {
+  font-weight: 600;
+}
+
+.sel-foot {
+  display: flex;
+}
+.btn.ghost.danger {
+  color: var(--danger);
+  border-color: #f3c2c2;
+}
+.btn.ghost.danger:hover {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
