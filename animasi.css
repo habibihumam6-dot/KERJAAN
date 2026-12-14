@@ -83,6 +83,20 @@
   ); /* sisakan ruang untuk pita berita di dasar */
   background-color: #062c0b; /* terlihat sebentar sebelum foto selesai dimuat */
   background-image: none; /* foto kini jadi lapisan .hero-photo (di style.css masih ada versi lamanya) */
+
+  /* Gradasi bawah hero yang mulai dan berakhir halus (bertahap), bukan garis lurus seperti di style.css.
+     Tingginya mengikuti --fade (di HP dipendekkan, lihat bagian "3. Layar kecil"). */
+  --fade-mask: linear-gradient(
+    #000 calc(100% - var(--fade)),
+    rgba(0, 0, 0, 0.92) calc(100% - var(--fade) * 0.85),
+    rgba(0, 0, 0, 0.74) calc(100% - var(--fade) * 0.68),
+    rgba(0, 0, 0, 0.5) calc(100% - var(--fade) * 0.5),
+    rgba(0, 0, 0, 0.26) calc(100% - var(--fade) * 0.32),
+    rgba(0, 0, 0, 0.09) calc(100% - var(--fade) * 0.15),
+    transparent
+  );
+  -webkit-mask-image: var(--fade-mask);
+  mask-image: var(--fade-mask);
 }
 .hero-text {
   position: relative;
@@ -488,6 +502,11 @@ a.tk-item:hover {
    3. Layar kecil
    ========================================================== */
 @media (max-width: 700px) {
+  /* Gradasi bawah hero dipendekkan di HP supaya tidak ada area pudar yang terlalu lebar di bawah pita berita.
+     Pita berita dan padding bawah hero ikut menyesuaikan. Terasa kepanjangan? Turunkan ke 5rem. Terlalu cepat habis? Naikkan ke 7rem. */
+  .hero {
+    --fade: 6rem;
+  }
   .ticker {
     height: 2.5rem;
   }
